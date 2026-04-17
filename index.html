@@ -122,12 +122,6 @@ nav{position:fixed;inset:0 0 auto;z-index:200;padding:22px 6%;display:flex;align
 .c-btn{background:transparent;border:1px solid rgba(201,168,76,.28);color:var(--gold);padding:9px 18px;font-size:8px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:all .3s;font-family:var(--font-b);}
 .c-btn:hover{background:var(--gold);color:var(--dark);border-color:var(--gold);}
 
-/* image loading skeleton */
-.c-img img{background:var(--dark3);}
-.c-img::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--dark3) 25%,var(--dark4) 50%,var(--dark3) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;z-index:0;}
-.c-img img.loaded + .c-img::before{display:none;}
-@keyframes shimmer{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
-
 /* ─── STATS ─── */
 .stats-bar{display:grid;grid-template-columns:repeat(4,1fr);background:var(--dark3);border-top:1px solid rgba(201,168,76,.09);border-bottom:1px solid rgba(201,168,76,.09);}
 .s-item{padding:44px 32px;border-right:1px solid rgba(201,168,76,.07);text-align:center;}
@@ -139,14 +133,13 @@ nav{position:fixed;inset:0 0 auto;z-index:200;padding:22px 6%;display:flex;align
 .about{padding:96px 6%;display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:center;background:var(--dark2);}
 .about-portrait{position:relative;}
 .portrait-frame{position:relative;aspect-ratio:3/4;background:var(--dark3);overflow:hidden;max-width:400px;}
-.portrait-frame svg{width:100%;height:100%;}
-.portrait-frame::after{content:'';position:absolute;inset:0;border:1px solid rgba(201,168,76,.18);}
-.p-corner{position:absolute;width:22px;height:22px;border-color:var(--gold);border-style:solid;z-index:3;}
+.portrait-frame::after{content:'';position:absolute;inset:0;border:1px solid rgba(201,168,76,.18);pointer-events:none;z-index:5;}
+.p-corner{position:absolute;width:22px;height:22px;border-color:var(--gold);border-style:solid;z-index:6;}
 .p-corner.tl{top:14px;left:14px;border-width:1.5px 0 0 1.5px;}
 .p-corner.tr{top:14px;right:14px;border-width:1.5px 1.5px 0 0;}
 .p-corner.bl{bottom:14px;left:14px;border-width:0 0 1.5px 1.5px;}
 .p-corner.br{bottom:14px;right:14px;border-width:0 1.5px 1.5px 0;}
-.portrait-tag{position:absolute;bottom:-1px;left:-1px;right:-1px;background:var(--gold);padding:14px 22px;z-index:4;}
+.portrait-tag{position:absolute;bottom:0;left:0;right:0;background:var(--gold);padding:14px 22px;z-index:7;}
 .portrait-tag-name{font-family:var(--font-d);font-size:22px;font-weight:400;color:var(--dark);letter-spacing:1px;}
 .portrait-tag-title{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:rgba(10,10,10,.6);margin-top:2px;}
 .about-text .sec-label{margin-bottom:10px;}
@@ -267,12 +260,10 @@ footer{padding:60px 6% 36px;border-top:1px solid rgba(201,168,76,.09);}
     <div class="hero-vignette"></div>
   </div>
 
-  <!-- Real car images in hero stage -->
   <div class="hero-car-stage" id="carStage">
     <img id="heroCarImg"
-      src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Lamborghini_Revuelto_at_2023_Motor_Show_Frankfurt.jpg/1280px-Lamborghini_Revuelto_at_2023_Motor_Show_Frankfurt.jpg"
-      alt="Lamborghini Revuelto"
-      onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Lamborghini_Revuelto.jpg/1280px-Lamborghini_Revuelto.jpg'">
+      src="https://s1.cdn.autoevolution.com/images/gallery/lamborghini-revuelto-2023-7457_42.jpg"
+      alt="Lamborghini Revuelto">
   </div>
 
   <!-- Side car nav -->
@@ -326,11 +317,7 @@ footer{padding:60px 6% 36px;border-top:1px solid rgba(201,168,76,.09);}
   <!-- ① LAMBORGHINI REVUELTO — HERO CARD -->
   <div class="car-card hero-card" data-cat="hyper">
     <div class="c-img">
-      <img
-        src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Lamborghini_Revuelto_at_2023_Motor_Show_Frankfurt.jpg/1280px-Lamborghini_Revuelto_at_2023_Motor_Show_Frankfurt.jpg"
-        alt="Lamborghini Revuelto"
-        loading="lazy"
-        onerror="this.onerror=null;this.src='https://www.motortrend.com/uploads/2023/03/2024-Lamborghini-Revuelto-front-three-quarter-view-1.jpg'">
+      <img src="https://s1.cdn.autoevolution.com/images/gallery/lamborghini-revuelto-2023-7457_42.jpg" alt="Lamborghini Revuelto" loading="lazy">
       <div class="c-overlay"></div>
       <div class="c-badge">Featured · Hero</div>
     </div>
@@ -353,11 +340,7 @@ footer{padding:60px 6% 36px;border-top:1px solid rgba(201,168,76,.09);}
   <!-- ② FERRARI SF90 -->
   <div class="car-card" data-cat="hyper">
     <div class="c-img">
-      <img
-        src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Ferrari_SF90_Stradale_2019_%2848671474756%29.jpg/1280px-Ferrari_SF90_Stradale_2019_%2848671474756%29.jpg"
-        alt="Ferrari SF90 Stradale"
-        loading="lazy"
-        onerror="this.onerror=null;this.src='https://gtspirit.com/wp-content/uploads/2019/09/2020-Ferrari-SF90-Stradale-0007.jpg'">
+      <img src="https://images.unsplash.com/photo-1592198084033-aade902d1aae?w=1400&q=80&fit=crop" alt="Ferrari SF90 Stradale" loading="lazy">
       <div class="c-overlay"></div>
       <div class="c-badge">Hypercar</div>
     </div>
@@ -380,11 +363,7 @@ footer{padding:60px 6% 36px;border-top:1px solid rgba(201,168,76,.09);}
   <!-- ③ BUGATTI CHIRON -->
   <div class="car-card" data-cat="hyper">
     <div class="c-img">
-      <img
-        src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Bugatti_Chiron_-_Flickr_-_Alexandre_Pr%C3%A9vot_%281%29_%28cropped%29.jpg/1280px-Bugatti_Chiron_-_Flickr_-_Alexandre_Pr%C3%A9vot_%281%29_%28cropped%29.jpg"
-        alt="Bugatti Chiron Super Sport"
-        loading="lazy"
-        onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Bugatti_Chiron_-_Flickr_-_Alexandre_Pr%C3%A9vot_%281%29_%28cropped%29.jpg/640px-Bugatti_Chiron_-_Flickr_-_Alexandre_Pr%C3%A9vot_%281%29_%28cropped%29.jpg'">
+      <img src="https://images.unsplash.com/photo-1566473965997-3de9c817e938?w=1400&q=80&fit=crop" alt="Bugatti Chiron Super Sport" loading="lazy">
       <div class="c-overlay"></div>
       <div class="c-badge">Ultra Exclusive</div>
     </div>
@@ -407,11 +386,7 @@ footer{padding:60px 6% 36px;border-top:1px solid rgba(201,168,76,.09);}
   <!-- ④ ROLLS-ROYCE SPECTRE -->
   <div class="car-card" data-cat="luxury">
     <div class="c-img">
-      <img
-        src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Rolls-Royce_Spectre_at_2022_Paris_Motor_Show.jpg/1280px-Rolls-Royce_Spectre_at_2022_Paris_Motor_Show.jpg"
-        alt="Rolls-Royce Spectre"
-        loading="lazy"
-        onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Rolls-Royce_Spectre_at_2022_Paris_Motor_Show.jpg/640px-Rolls-Royce_Spectre_at_2022_Paris_Motor_Show.jpg'">
+      <img src="https://images.unsplash.com/photo-1631295868223-63265b40d9e4?w=1400&q=80&fit=crop" alt="Rolls-Royce Spectre" loading="lazy">
       <div class="c-overlay"></div>
       <div class="c-badge">Ultra Luxury</div>
     </div>
@@ -434,11 +409,7 @@ footer{padding:60px 6% 36px;border-top:1px solid rgba(201,168,76,.09);}
   <!-- ⑤ MCLAREN 750S -->
   <div class="car-card" data-cat="sport">
     <div class="c-img">
-      <img
-        src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/McLaren_750S_%2852924442699%29.jpg/1280px-McLaren_750S_%2852924442699%29.jpg"
-        alt="McLaren 750S"
-        loading="lazy"
-        onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/McLaren_750S_%2852924442699%29.jpg/640px-McLaren_750S_%2852924442699%29.jpg'">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/2018_McLaren_720S_V8_S-A_4.0.jpg/1280px-2018_McLaren_720S_V8_S-A_4.0.jpg" alt="McLaren 750S" loading="lazy">
       <div class="c-overlay"></div>
       <div class="c-badge">Pure Sport</div>
     </div>
@@ -461,11 +432,7 @@ footer{padding:60px 6% 36px;border-top:1px solid rgba(201,168,76,.09);}
   <!-- ⑥ PORSCHE 911 GT3 RS -->
   <div class="car-card" data-cat="sport">
     <div class="c-img">
-      <img
-        src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Porsche_911_GT3_RS_%28992%29_IAA_2023_1X7A0394.jpg/1280px-Porsche_911_GT3_RS_%28992%29_IAA_2023_1X7A0394.jpg"
-        alt="Porsche 911 GT3 RS"
-        loading="lazy"
-        onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Porsche_911_GT3_RS_%28992%29_IAA_2023_1X7A0394.jpg/640px-Porsche_911_GT3_RS_%28992%29_IAA_2023_1X7A0394.jpg'">
+      <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1400&q=80&fit=crop" alt="Porsche 911 GT3 RS" loading="lazy">
       <div class="c-overlay"></div>
       <div class="c-badge">Track Legend</div>
     </div>
@@ -497,72 +464,171 @@ footer{padding:60px 6% 36px;border-top:1px solid rgba(201,168,76,.09);}
 
 <!-- ═══ FOUNDER ═══ -->
 <section class="about sec" id="founder" style="background:var(--dark2);">
+
+  <!-- FIXED: Portrait column — properly structured SVG illustration -->
   <div class="about-portrait rv">
     <div class="portrait-frame">
-      <!-- Elegant founder portrait illustration -->
-      <svg viewBox="0 0 400 530" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="portbg" cx="50%" cy="30%" r="80%"><stop offset="0%" stop-color="#1a1408"/><stop offset="100%" stop-color="#060402"/></radialGradient>
-          <radialGradient id="skin" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#6b3f1e"/><stop offset="60%" stop-color="#4a2c12"/><stop offset="100%" stop-color="#2e1b0a"/></radialGradient>
-          <radialGradient id="suit" cx="50%" cy="60%" r="70%"><stop offset="0%" stop-color="#1e1e1e"/><stop offset="100%" stop-color="#080808"/></radialGradient>
-          <linearGradient id="portg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7a5c10"/><stop offset="50%" stop-color="#E8C97A"/><stop offset="100%" stop-color="#7a5c10"/></linearGradient>
-          <linearGradient id="portfade" x1="0" y1=".6" x2="0" y2="1"><stop offset="0%" stop-color="rgba(6,4,2,0)"/><stop offset="100%" stop-color="rgba(6,4,2,1)"/></linearGradient>
-        </defs>
-        <rect width="400" height="530" fill="url(#portbg)"/>
-        <line x1="0" y1="480" x2="400" y2="480" stroke="rgba(201,168,76,.12)" stroke-width=".8"/>
-        <line x1="200" y1="0" x2="200" y2="530" stroke="rgba(201,168,76,.04)" stroke-width=".6"/>
-        <rect x="0" y="0" width="400" height="530" fill="none" stroke="rgba(201,168,76,.02)" stroke-width=".5"/>
-        <path d="M 60 530 L 60 340 Q 60 310 90 295 L 150 270 L 200 260 L 250 270 L 310 295 Q 340 310 340 340 L 340 530 Z" fill="url(#suit)"/>
-        <path d="M 200 260 L 170 285 L 155 340 L 200 360 L 245 340 L 230 285 Z" fill="#141414"/>
-        <path d="M 200 260 L 172 288 L 160 340 L 200 358" fill="none" stroke="rgba(201,168,76,.15)" stroke-width=".8"/>
-        <path d="M 200 260 L 228 288 L 240 340 L 200 358" fill="none" stroke="rgba(201,168,76,.15)" stroke-width=".8"/>
-        <path d="M 190 264 L 195 320 L 200 340 L 205 320 L 210 264 Z" fill="#f5f3ee" opacity=".9"/>
-        <path d="M 196 268 L 193 310 L 200 335 L 207 310 L 204 268 Z" fill="#C9A84C" opacity=".85"/>
-        <path d="M 255 288 L 272 285 L 275 298 L 260 302 Z" fill="rgba(201,168,76,.6)"/>
-        <circle cx="172" cy="305" r="4" fill="#C9A84C" opacity=".8"/>
-        <path d="M 90 295 Q 130 268 200 260 Q 270 268 310 295" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="2"/>
-        <path d="M 175 235 Q 175 258 200 265 Q 225 258 225 235 L 225 215 Q 225 200 200 198 Q 175 200 175 215 Z" fill="url(#skin)"/>
-        <ellipse cx="200" cy="165" rx="68" ry="75" fill="url(#skin)"/>
-        <ellipse cx="200" cy="175" rx="55" ry="62" fill="rgba(0,0,0,.06)"/>
-        <path d="M 138 148 Q 140 85 200 82 Q 260 85 262 148 Q 252 118 200 115 Q 148 118 138 148 Z" fill="#0e0805"/>
-        <path d="M 137 155 Q 133 170 135 188" stroke="#0e0805" stroke-width="8" stroke-linecap="round" fill="none"/>
-        <path d="M 263 155 Q 267 170 265 188" stroke="#0e0805" stroke-width="8" stroke-linecap="round" fill="none"/>
-        <ellipse cx="135" cy="175" rx="11" ry="15" fill="url(#skin)"/>
-        <ellipse cx="265" cy="175" rx="11" ry="15" fill="url(#skin)"/>
-        <path d="M 138 167 Q 134 175 138 183" stroke="rgba(0,0,0,.2)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-        <ellipse cx="175" cy="163" rx="13" ry="9" fill="#080404"/>
-        <ellipse cx="225" cy="163" rx="13" ry="9" fill="#080404"/>
-        <ellipse cx="175" cy="163" rx="10" ry="7" fill="#1a0e08"/>
-        <ellipse cx="225" cy="163" rx="10" ry="7" fill="#1a0e08"/>
-        <circle cx="176" cy="164" r="5" fill="#030202"/>
-        <circle cx="226" cy="164" r="5" fill="#030202"/>
-        <circle cx="178" cy="162" r="1.5" fill="rgba(255,255,255,.45)"/>
-        <circle cx="228" cy="162" r="1.5" fill="rgba(255,255,255,.45)"/>
-        <path d="M 162 152 Q 175 148 188 152" stroke="#0a0604" stroke-width="3" stroke-linecap="round" fill="none"/>
-        <path d="M 212 152 Q 225 148 238 152" stroke="#0a0604" stroke-width="3" stroke-linecap="round" fill="none"/>
-        <path d="M 200 158 L 197 185 Q 192 192 188 192 Q 182 192 180 190" stroke="rgba(0,0,0,.25)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-        <path d="M 200 158 L 203 185 Q 208 192 212 192 Q 218 192 220 190" stroke="rgba(0,0,0,.25)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-        <ellipse cx="191" cy="193" rx="7" ry="5" fill="rgba(0,0,0,.15)"/>
-        <ellipse cx="209" cy="193" rx="7" ry="5" fill="rgba(0,0,0,.15)"/>
-        <path d="M 182 210 Q 200 222 218 210" stroke="rgba(0,0,0,.35)" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-        <path d="M 186 210 Q 200 219 214 210" fill="rgba(0,0,0,.2)"/>
-        <path d="M 165 205 Q 170 228 200 236 Q 230 228 235 205" fill="rgba(8,5,2,.35)"/>
-        <path d="M 155 180 Q 148 205 152 225 Q 155 235 165 238" stroke="rgba(8,5,2,.2)" stroke-width="4" fill="none" stroke-linecap="round"/>
-        <path d="M 245 180 Q 252 205 248 225 Q 245 235 235 238" stroke="rgba(8,5,2,.2)" stroke-width="4" fill="none" stroke-linecap="round"/>
-        <rect width="400" height="530" fill="url(#portfade)"/>
-        <line x1="40" y1="500" x2="360" y2="500" stroke="url(#portg)" stroke-width="1"/>
-      </svg>
+      <!-- Decorative corner accents -->
       <div class="p-corner tl"></div>
       <div class="p-corner tr"></div>
       <div class="p-corner bl"></div>
       <div class="p-corner br"></div>
+
+      <!-- SVG illustrated portrait of the founder -->
+      <svg viewBox="0 0 400 530" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+        <!-- Background gradient -->
+        <defs>
+          <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1a1a1a"/>
+            <stop offset="100%" stop-color="#0d0d0d"/>
+          </linearGradient>
+          <radialGradient id="glowGrad" cx="50%" cy="35%" r="50%">
+            <stop offset="0%" stop-color="rgba(201,168,76,0.08)"/>
+            <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+          </radialGradient>
+          <linearGradient id="suitGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1c1c1c"/>
+            <stop offset="100%" stop-color="#111111"/>
+          </linearGradient>
+          <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#7B4F2E"/>
+            <stop offset="100%" stop-color="#5C3820"/>
+          </linearGradient>
+          <linearGradient id="goldTie" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#C9A84C"/>
+            <stop offset="100%" stop-color="#8B6914"/>
+          </linearGradient>
+          <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="rgba(0,0,0,0.6)"/>
+          </filter>
+        </defs>
+
+        <!-- Background -->
+        <rect width="400" height="530" fill="url(#bgGrad)"/>
+        <rect width="400" height="530" fill="url(#glowGrad)"/>
+
+        <!-- Subtle grid pattern -->
+        <g opacity="0.04" stroke="#C9A84C" stroke-width="0.5">
+          <line x1="0" y1="66" x2="400" y2="66"/>
+          <line x1="0" y1="132" x2="400" y2="132"/>
+          <line x1="0" y1="198" x2="400" y2="198"/>
+          <line x1="0" y1="264" x2="400" y2="264"/>
+          <line x1="0" y1="330" x2="400" y2="330"/>
+          <line x1="0" y1="396" x2="400" y2="396"/>
+          <line x1="0" y1="462" x2="400" y2="462"/>
+          <line x1="66" y1="0" x2="66" y2="530"/>
+          <line x1="132" y1="0" x2="132" y2="530"/>
+          <line x1="198" y1="0" x2="198" y2="530"/>
+          <line x1="264" y1="0" x2="264" y2="530"/>
+          <line x1="330" y1="0" x2="330" y2="530"/>
+          <line x1="396" y1="0" x2="396" y2="530"/>
+        </g>
+
+        <!-- Decorative gold arc behind figure -->
+        <circle cx="200" cy="180" r="135" stroke="#C9A84C" stroke-width="0.6" opacity="0.12" fill="none"/>
+        <circle cx="200" cy="180" r="115" stroke="#C9A84C" stroke-width="0.3" opacity="0.07" fill="none"/>
+
+        <!-- BODY — Suit jacket -->
+        <path d="M60 530 L60 370 Q100 320 160 310 L180 370 L200 340 L220 370 L240 310 Q300 320 340 370 L340 530 Z" fill="url(#suitGrad)" filter="url(#softShadow)"/>
+
+        <!-- Suit lapels -->
+        <path d="M180 370 L160 310 L175 290 L200 340 Z" fill="#232323"/>
+        <path d="M220 370 L240 310 L225 290 L200 340 Z" fill="#232323"/>
+
+        <!-- White shirt -->
+        <path d="M185 295 L200 340 L215 295 L207 285 L200 300 L193 285 Z" fill="#E8E4DA" opacity="0.9"/>
+
+        <!-- Gold tie -->
+        <path d="M197 285 L203 285 L208 320 L200 330 L192 320 Z" fill="url(#goldTie)"/>
+        <path d="M200 330 L208 320 L205 340 L200 340 L195 340 L192 320 Z" fill="#8B6914"/>
+
+        <!-- Pocket square hint -->
+        <path d="M268 330 L280 325 L285 335 L275 338 Z" fill="#C9A84C" opacity="0.6"/>
+
+        <!-- NECK -->
+        <rect x="188" y="255" width="24" height="42" rx="8" fill="url(#skinGrad)"/>
+
+        <!-- HEAD -->
+        <ellipse cx="200" cy="205" rx="70" ry="80" fill="url(#skinGrad)" filter="url(#softShadow)"/>
+
+        <!-- Ear left -->
+        <ellipse cx="132" cy="210" rx="9" ry="14" fill="#6A4226"/>
+        <!-- Ear right -->
+        <ellipse cx="268" cy="210" rx="9" ry="14" fill="#6A4226"/>
+
+        <!-- Jaw shaping -->
+        <path d="M148 240 Q170 275 200 278 Q230 275 252 240" fill="url(#skinGrad)"/>
+
+        <!-- EYES -->
+        <!-- Eye sockets / brows shadow -->
+        <ellipse cx="175" cy="193" rx="22" ry="14" fill="#4A2E18" opacity="0.25"/>
+        <ellipse cx="225" cy="193" rx="22" ry="14" fill="#4A2E18" opacity="0.25"/>
+
+        <!-- Eyebrows -->
+        <path d="M155 183 Q175 177 193 181" stroke="#2A1A0A" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+        <path d="M207 181 Q225 177 245 183" stroke="#2A1A0A" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+
+        <!-- Eye whites -->
+        <ellipse cx="175" cy="196" rx="16" ry="10" fill="#F0EDE8"/>
+        <ellipse cx="225" cy="196" rx="16" ry="10" fill="#F0EDE8"/>
+
+        <!-- Irises -->
+        <circle cx="177" cy="197" r="8" fill="#2C1A0E"/>
+        <circle cx="223" cy="197" r="8" fill="#2C1A0E"/>
+
+        <!-- Pupils -->
+        <circle cx="178" cy="197" r="4.5" fill="#0D0804"/>
+        <circle cx="224" cy="197" r="4.5" fill="#0D0804"/>
+
+        <!-- Eye highlights -->
+        <circle cx="180" cy="194" r="1.8" fill="white" opacity="0.7"/>
+        <circle cx="226" cy="194" r="1.8" fill="white" opacity="0.7"/>
+
+        <!-- Lower eyelids -->
+        <path d="M159 201 Q175 207 191 201" stroke="#8B5E3C" stroke-width="1" fill="none" opacity="0.5"/>
+        <path d="M209 201 Q225 207 241 201" stroke="#8B5E3C" stroke-width="1" fill="none" opacity="0.5"/>
+
+        <!-- NOSE -->
+        <path d="M196 205 L190 228 Q200 234 210 228 L204 205 Q200 210 196 205 Z" fill="#5A3520" opacity="0.55"/>
+        <ellipse cx="193" cy="228" rx="7" ry="5" fill="#4A2A14" opacity="0.5"/>
+        <ellipse cx="207" cy="228" rx="7" ry="5" fill="#4A2A14" opacity="0.5"/>
+
+        <!-- MOUTH -->
+        <path d="M182 245 Q200 255 218 245" stroke="#3A1F0C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M185 245 Q200 248 215 245" fill="#7A3520" opacity="0.4"/>
+
+        <!-- Smile lines -->
+        <path d="M182 244 Q178 252 182 260" stroke="#4A2A14" stroke-width="1" fill="none" opacity="0.3"/>
+        <path d="M218 244 Q222 252 218 260" stroke="#4A2A14" stroke-width="1" fill="none" opacity="0.3"/>
+
+        <!-- HAIR — close-cropped natural -->
+        <path d="M130 185 Q132 130 200 120 Q268 130 270 185 Q265 155 200 148 Q135 155 130 185 Z" fill="#0F0906"/>
+        <!-- Hairline definition -->
+        <path d="M148 175 Q165 155 200 150 Q235 155 252 175" fill="#0F0906"/>
+        <!-- Side fades -->
+        <path d="M130 185 Q130 165 145 155 Q138 168 140 185 Z" fill="#0F0906"/>
+        <path d="M270 185 Q270 165 255 155 Q262 168 260 185 Z" fill="#0F0906"/>
+
+        <!-- Subtle facial definition — cheekbones -->
+        <path d="M148 220 Q158 235 168 228" stroke="#3D2010" stroke-width="1" fill="none" opacity="0.2"/>
+        <path d="M252 220 Q242 235 232 228" stroke="#3D2010" stroke-width="1" fill="none" opacity="0.2"/>
+
+        <!-- Gold accent line at bottom -->
+        <rect x="0" y="440" width="400" height="1" fill="#C9A84C" opacity="0.2"/>
+
+        <!-- "EM" monogram watermark bottom right -->
+        <text x="358" y="430" font-family="Georgia, serif" font-size="18" fill="#C9A84C" opacity="0.15" text-anchor="middle" font-style="italic">EM</text>
+      </svg>
+
+      <!-- Name tag overlay -->
       <div class="portrait-tag">
         <div class="portrait-tag-name">Emmanuel Mensah</div>
-        <div class="portrait-tag-title">Founder & Chief Executive · EMDRIVE</div>
+        <div class="portrait-tag-title">Founder &amp; Chief Executive · EMDRIVE</div>
       </div>
     </div>
   </div>
 
+  <!-- FOUNDER TEXT — unchanged -->
   <div class="about-text rv d2">
     <div class="sec-label">The Visionary Behind the Wheel</div>
     <h2 class="sec-title">Meet <em><span class="em-highlight">EM</span></em></h2>
@@ -579,7 +645,7 @@ footer{padding:60px 6% 36px;border-top:1px solid rgba(201,168,76,.09);}
       Today, Emmanuel leads a global team of specialists who share his singular conviction — that when you acquire through EMDRIVE, you are not buying a car. <em>You are beginning a story.</em>
     </p>
     <div class="about-signature">Emmanuel</div>
-    <div class="about-sig-label">Emmanuel Mensah · Founder & CEO, EMDRIVE</div>
+    <div class="about-sig-label">Emmanuel Mensah · Founder &amp; CEO, EMDRIVE</div>
     <div class="founder-vals">
       <div class="f-val">
         <div class="f-val-t">The Vision</div>
@@ -599,6 +665,7 @@ footer{padding:60px 6% 36px;border-top:1px solid rgba(201,168,76,.09);}
       </div>
     </div>
   </div>
+
 </section>
 
 <!-- ═══ EXPERIENCE ═══ -->
@@ -727,32 +794,14 @@ let mx=0,my=0,rx=0,ry=0;
 document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;C.style.left=mx+'px';C.style.top=my+'px';});
 (function a(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;R.style.left=rx+'px';R.style.top=ry+'px';requestAnimationFrame(a);})();
 
-// ─ Hero car images — real photos keyed by brand
+// ─ Hero car images
 const heroImages = [
-  {
-    src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Lamborghini_Revuelto_at_2023_Motor_Show_Frankfurt.jpg/1280px-Lamborghini_Revuelto_at_2023_Motor_Show_Frankfurt.jpg',
-    label: 'Lamborghini Revuelto'
-  },
-  {
-    src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Ferrari_SF90_Stradale_2019_%2848671474756%29.jpg/1280px-Ferrari_SF90_Stradale_2019_%2848671474756%29.jpg',
-    label: 'Ferrari SF90 Stradale'
-  },
-  {
-    src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Bugatti_Chiron_-_Flickr_-_Alexandre_Pr%C3%A9vot_%281%29_%28cropped%29.jpg/1280px-Bugatti_Chiron_-_Flickr_-_Alexandre_Pr%C3%A9vot_%281%29_%28cropped%29.jpg',
-    label: 'Bugatti Chiron SS'
-  },
-  {
-    src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Rolls-Royce_Spectre_at_2022_Paris_Motor_Show.jpg/1280px-Rolls-Royce_Spectre_at_2022_Paris_Motor_Show.jpg',
-    label: 'Rolls-Royce Spectre'
-  },
-  {
-    src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/McLaren_750S_%2852924442699%29.jpg/1280px-McLaren_750S_%2852924442699%29.jpg',
-    label: 'McLaren 750S'
-  },
-  {
-    src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Porsche_911_GT3_RS_%28992%29_IAA_2023_1X7A0394.jpg/1280px-Porsche_911_GT3_RS_%28992%29_IAA_2023_1X7A0394.jpg',
-    label: 'Porsche 911 GT3 RS'
-  }
+  { src: 'https://s1.cdn.autoevolution.com/images/gallery/lamborghini-revuelto-2023-7457_42.jpg', label: 'Lamborghini Revuelto' },
+  { src: 'https://images.unsplash.com/photo-1592198084033-aade902d1aae?w=1400&q=80&fit=crop', label: 'Ferrari SF90 Stradale' },
+  { src: 'https://images.unsplash.com/photo-1566473965997-3de9c817e938?w=1400&q=80&fit=crop', label: 'Bugatti Chiron SS' },
+  { src: 'https://images.unsplash.com/photo-1631295868223-63265b40d9e4?w=1400&q=80&fit=crop', label: 'Rolls-Royce Spectre' },
+  { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/2018_McLaren_720S_V8_S-A_4.0.jpg/1280px-2018_McLaren_720S_V8_S-A_4.0.jpg', label: 'McLaren 750S' },
+  { src: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1400&q=80&fit=crop', label: 'Porsche 911 GT3 RS' }
 ];
 
 let hi=0, heroTimer;
@@ -762,8 +811,6 @@ function heroSwitch(i){
   hi = i;
   clearTimeout(heroTimer);
   document.querySelectorAll('.hsn-item').forEach((el,idx)=>el.classList.toggle('on',idx===i));
-
-  // Fade out → swap src → fade in
   heroImg.style.transition = 'opacity .4s ease';
   heroImg.style.opacity = '0';
   setTimeout(() => {
@@ -771,7 +818,6 @@ function heroSwitch(i){
     heroImg.alt = heroImages[i].label;
     heroImg.style.opacity = '1';
   }, 400);
-
   heroTimer = setTimeout(()=>heroSwitch((hi+1)%heroImages.length), 5000);
 }
 heroTimer = setTimeout(()=>heroSwitch(1), 5000);
